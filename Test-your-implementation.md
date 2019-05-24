@@ -29,7 +29,7 @@ We will use the developer tools in your browser to confirm that Alloy is working
 
 * Open the Network tab, filter by "interact". You should see 2 requests: First one with status 204 (CORS preflight) and the second with status 200. Select the 200. 
 
-*If you scroll all the way to the bottom in the right pane, You should see the following:
+* If you scroll all the way to the bottom in the right pane, You should see the following:
 If this was your first visit to this page, the request payload will NOT contain an ECID:
 
 ![](https://github.com/jfkhoury/alloy-wiki-assests/blob/master/7.png)
