@@ -48,7 +48,7 @@ A `handle` array with fragments/objects containing information from the server:
 * `type: "identity:persist"`: Identities that should be stored on the client. In this case, it's the ECID.
 
 
-## Step 3: Confirm that Alloy has acted on the Response:
+## Step 3: Confirm that Alloy has stored the ECID and cookie destinations in cookies:
 
 * Confirm that the ECID and cookie destinations have been set in cookies:
 While still in the Preview tab, expand the first fragment: `type: "activation:push"` and notice the 2 cookie destinations.
@@ -59,6 +59,25 @@ While still in the Preview tab, expand the first fragment: `type: "activation:pu
 
 ![](https://github.com/jfkhoury/alloy-wiki-assests/blob/master/11.png)
 
+
+## Step 4: Confirm that Alloy has triggered the URL destinations
+
+* Open the Network tab and filter by: `type=urldestination`
+
+You should see 2 requests:
+
+1. http://edgegateway.azurewebsites.net/dests?type=urldestination&d_uuid=79653899615727305204290942296930013269
+
+This request should have a `referrer` in the header because it was configured to **NOT** hide the referrer: 
+
+![](https://github.com/jfkhoury/alloy-wiki-assests/blob/master/13.png)
+
+
+2. http://edgegateway.azurewebsites.net/dests?type=urldestination
+
+This request should **NOT** have a `referrer` in the header because it was configured to hide the referrer: (Notice the `hideReferer: 0`)
+
+![](https://github.com/jfkhoury/alloy-wiki-assests/blob/master/12.png)
 
 
 
