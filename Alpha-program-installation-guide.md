@@ -35,7 +35,9 @@ NOTE: Choose the latest release, click on `Assets` then on `alloy.js` to downloa
 ### Reference from Akamai CDN
 
 http://assets.adobedtm.com/ujs/alloy-latest.js
+
 http://assets.adobedtm.com/ujs/alloy.0.0.1-alpha.3.js
+
 
 
 Let's say you chose to reference `alloy.js` directly from Akamai, here's your script tag that should be placed right after the "base code": (Loading async in this example)
