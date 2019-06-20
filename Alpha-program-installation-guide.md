@@ -25,23 +25,27 @@ Copy and paste the following "base code" as high as possible in the <head> tag o
 Retrieve the `alloy.js` library and load it right after the "base code".
 
 
-2 ways to retrieve and load `alloy.js`:
+**2 ways to retrieve and load `alloy.js`:**
 
+### Download from Github.com:
 
 * Download `alloy.js` from the Github releases page, host it yourself and load it on your page in a script tag: https://github.com/adobe/alloy/releases 
 NOTE: Choose the latest release, click on `Assets` then on `alloy.js` to download the library.
 
-* Reference `alloy.js` directly from Github which will act as a CDN - Example: https://github.com/adobe/alloy/releases/download/alpha/alloy.js
-NOTE: To get the `alloy.js` full URL, choose the latest release on the `Github.com releases page`, hover over `alloy.js` in the assets section, right click and select: "Copy Link Address".
+### Reference from Akamai CDN
+
+http://assets.adobedtm.com/ujs/alloy-latest.js
+http://assets.adobedtm.com/ujs/alloy.0.0.1-alpha.3.js
 
 
-Let's say you chose to reference `alloy.js` directly from Github and NOT host it on your server, here's your script tag that should be placed right after the "base code": (Loading async in this example)
+Let's say you chose to reference `alloy.js` directly from Akamai, here's your script tag that should be placed right after the "base code": (Loading async in this example)
 
 ```
-<script src="https://github.com/adobe/alloy/releases/download/alpha/alloy.js" async></script>
+<script src="http://assets.adobedtm.com/ujs/alloy-latest.js" async></script>
 ```
 
 The alloy javascript file can be loaded asynchronously because any calls on the API will be queued by the base code, and then processed once the javascript is loaded.
+
 
 ### Step 3:
 
