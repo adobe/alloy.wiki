@@ -6,4 +6,4 @@ Depending on the hook, components may be able to return a value from a callback 
 
 For example, if the customer attempts to send multiple events to the server before an identity has been estalished for the current user, the Identity component will return pending promises from the callback registered with the `onBeforeRequest` lifecycle hook for all but the first request.  This allows only the first request to be sent, while the remaining requests are queued. Once the response from the first request is received and an identity has been established for the user, the Identity component will resolve the promises to allow the queued requests to be sent.
 
-See [createLifecycle.js](../src/core/createLifecycle.js) for the current list of lifecycle hooks and their descriptions. 
+See [createLifecycle.js](https://github.com/adobe/alloy/blob/master/src/core/createLifecycle.js) for the current list of lifecycle hooks and their descriptions. 
