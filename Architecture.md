@@ -1,5 +1,3 @@
-# Architecture
-
 The project is organized as follows:
 
 1. Base Code
