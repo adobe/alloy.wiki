@@ -213,7 +213,10 @@ If a consuming module needs all enumeration values as an array, import them as f
 ```js
 // renderOffer.js
 
-import * as tagNames from "../constants/tagName";
+import { values } from "../utils";
+import * as TAG_NAME from "../constants/tagName";
+
+const tagNames = values(TAG_NAME);
 ```
 
 ## Linking To Documentation
