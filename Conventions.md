@@ -219,6 +219,10 @@ import * as TAG_NAME from "../constants/tagName";
 const tagNames = values(TAG_NAME);
 ```
 
+## Naming
+
+Variable names, files, and directories should be camelCased. An exception is made for constants (including enumerations) which should use UPPER_CASE_SNAKE_CASE.
+
 ## Linking To Documentation
 
 If you are writing code that logs a message referring the user to a particular piece of documentation, please link to the documentation using an `adobe.ly` URL. To make an `adobe.ly` URL, go to [Bitly](https://bitly.com/) and shorten the documentation URL. As long as the documentation URL begins with `https://www.adobe.io`, Bitly should provide you with a short url using the `adobe.ly` domain.
