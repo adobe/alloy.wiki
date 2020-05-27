@@ -2,7 +2,7 @@
 
 ***
 
-Whether you're here to contribute to the project or just to peek under the hood, you're in the right place. Let's take a moment to get you comfortable with your surroundings.
+Whether you're here to contribute to the project or just to peek under the hood, you're in the right place. Let's take a moment to get you comfortable with your surroundings. Use the menu on the right to find topics of interest.
 
 ## Have A Question?
 
