@@ -1,6 +1,6 @@
 Project conventions are reached through consensus and may not reflect a single developer's preferences. We ask that you try to adhere to conventions where possible. If you feel like a convention should be changed, please raise your concern in the issue tracker where it can be discussed as a group.
 
-Most conventions and style guidelines are enforced automatically through [formatting and linting scripts](scripts.md). Below are some not covered or which deserve particular attention.
+Most conventions and style guidelines are enforced automatically through [[formatting and linting scripts|Development Scripts]]. Below are some not covered or which deserve particular attention.
 
 ## Dependency Injection
 
