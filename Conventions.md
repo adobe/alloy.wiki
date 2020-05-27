@@ -208,7 +208,7 @@ For consistency, the name of the module (`tagName.js`) should be singular rather
 import { DIV } from "../constants/tagName";
 ```
 
-If a consuming module needs all enumeration values as an array, import them as follows:
+If a consuming module needs all enumeration values as an array, retrieve the values as follows:
 
 ```js
 // renderOffer.js
