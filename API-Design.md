@@ -1,5 +1,3 @@
-# API Design
-
 Customers begin by deploying a snippet of code (referred to as "base code") within the `<head>` tag of their website. As part of the base code, customers also provide the name of the Alloy "instance" (or instances) they are trying to create. Alloy then creates a global variable by this name. This global variable is a function, which we'll refer to as the "instance function". It is the only mechanism by which a customer can interact with Alloy.
 
 ## Command Execution
