@@ -1,5 +1,3 @@
-# Lifecycle Hooks
-
 Components can register callbacks for a variety of lifecycle hooks. Components can also trigger lifecycle hooks.
 
 Lifecycle hooks must be explictly declared and exposed by Core to components. This is to ensure all lifecycle hooks are well-known and easily discoverable by developers. Hopefully, it also prompts thorough conversation about cross-component impacts when lifecycle hooks are added, modified, or removed.
