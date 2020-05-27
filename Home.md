@@ -1,6 +1,8 @@
-For documentation on how to use the Adobe Experience Platform Web SDK, please see the [user documentation](https://adobe.ly/36dGGp6). 
+**For documentation on how to use the Adobe Experience Platform Web SDK, please see the [user documentation](https://adobe.ly/36dGGp6).**
 
-# Developer Guide
+
+***
+
 
 Whether you're here to contribute to the project or just to peek under the hood, you're in the right place. Let's take a moment to get you comfortable with your surroundings.
 
