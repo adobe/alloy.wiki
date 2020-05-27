@@ -57,7 +57,7 @@ Even if a command only has one piece of output, the output should always be prov
 
 ```js
 // Good: the event merge ID is provided as an attribute on result
-alloy("createEventMergeId", result => {
+alloy("createEventMergeId").then(result => {
   console.log(result.eventMergeId);
 })
 ```
@@ -66,7 +66,7 @@ Notice that even though the event merge ID is the primary output of the command,
 
 ```js
 // Bad: the event merge ID is the result
-alloy("createEventMergeId", eventMergeId => {
+alloy("createEventMergeId").then(eventMergeId => {
   console.log(eventMergeId);
 })
 ```
