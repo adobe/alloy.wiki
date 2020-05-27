@@ -1,4 +1,4 @@
-**For documentation on how to use the Adobe Experience Platform Web SDK, please see the [user documentation](https://adobe.ly/36dGGp6).**
+**This wiki contains documentation oriented toward project contributors. For documentation on how to use the Adobe Experience Platform Web SDK, please see the [user documentation](https://adobe.ly/36dGGp6).**
 
 ***
 
