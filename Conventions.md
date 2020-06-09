@@ -104,11 +104,7 @@ export default ({ cookieJar, parseConsentCookie }) => {
 
 export default ({ getStoredConsentForPurpose }) => {
   return personalizations => {
-    const storedPersonalizationConsent = getStoredConsentForPurpose(
-      cookieJar, 
-      parseConsentCookie, 
-      "personalization"
-    );
+    const storedPersonalizationConsent = getStoredConsentForPurpose("personalization");
     if (storedPersonalizationConsent === "in") {
       // Render personalizations.
     }
