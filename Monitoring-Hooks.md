@@ -27,21 +27,24 @@ Alloy will look for an array of objects in a global variable called `__alloyMoni
       onBeforeNetworkRequest(data) {
         // data.instanceName
         // data.requestId
+        // data.url
         // data.payload
       },
       onNetworkResponse(data) {
         // data.instanceName
         // data.requestId
+        // data.url
         // data.payload
         // data.body
         // data.parsedBody
         // data.status
+        // data.retriesAttempted
       },
       onNetworkError(data) {
         // data.instanceName
         // data.requestId
+        // data.url
         // data.payload
-        // data.body
         // data.error
       },
       onBeforeLog(data) {
