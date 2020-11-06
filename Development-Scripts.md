@@ -5,7 +5,7 @@ Several npm scripts have been provided for assisting in development. Each script
 * `test:unit` Runs unit tests against source files. Unit tests can be found in the `test/unit` directory. This will be automatically run when you make a Git commit.
 * `test:unit:watch` Same as `test:unit`, but will re-run the tests as you change source files or test files.
 * `test:functional` Runs functional tests against source files. Functional tests can be found in the `test/functional` directory.
-* `test:functional:watch` Same as `test:unit`, but will re-run the tests as you change source files or test files (after changing source files you'll need to hit Ctrl+R to re-run tests). Functional tests can be found in the `test/functional` directory.
+* `test:functional:watch` Same as `test:functional`, but will re-run the tests as you change source files or test files (after changing source files you'll need to hit Ctrl+R to re-run tests). Functional tests can be found in the `test/functional` directory.
 * `lint` Analyzes code for potential errors. This will be automatically run when you make a Git commit.
 * `format` Formats code to match agreed-upon style guidelines. This will be automatically run when you make a Git commit.
 
