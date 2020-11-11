@@ -1,6 +1,6 @@
 Only Adobe employees are eligible to publish new extension versions.
 
-1. Fork https://git.corp.adobe.com/AdobeDocs/experience-platform.en if you haven't already, add release notes to `help/edge/release-notes.md`, then create a pull request against the main fork.
+1. Fork https://git.corp.adobe.com/AdobeDocs/experience-platform.en if you haven't already, add release notes to `help/edge/release-notes.md` (usually determined by looking through merged pull requests and commits), then create a pull request against the main fork.
 1. Open the Alloy extension repository (the one you're looking at now) locally. 
 1. Make sure you're on the `main` branch and have pulled the latest changes.
 1. Run `npm ci` to ensure you have the latest dependencies.
