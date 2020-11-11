@@ -9,6 +9,7 @@ Only Adobe employees are eligible to publish new extension versions.
 1. Check out the `alloy-latest-release` branch. Rebase the branch on top of the tag we just created. For example, if the new tag you just created were `v1.0.0`, you run would the command `git rebase v1.0.0`.
 1. Push the `alloy-latest-release` branch changes to Github (`git push origin alloy-latest-release`). The `alloy-latest-release` branch is used by Konductor deployment pipelines for running E2E tests.
 1. Obtain Akamai NetStorage Upload capabilities by sending a request to Jeffrey Walter or Joel Stachowicz and include your public RSA key. This is normally found in `~/.ssh/id_rsa.pub`. If you don't have a key, you'll need to generate one by running `ssh-keygen -t rsa -b 4096 -C "your_email@example.com"`.
+1. Ensure release notes have been merged and published before continuing to the next step.
 1. With an SFTP client like [Filezilla](https://filezilla-project.org/) or the `sftp` terminal command, we will connect by using `dxresources.ssh.upload.akamai.com` as the host, `sshacs` as the user, and then your private key file.
 1. Once connected, navigate to the `/prod/alloy` directory, create a new directory with a name corresponding to the version being published (e.g., `2.3.0`), then uploading the built `alloy.js` and `alloy.min.js` files to the new directory.
 1. Navigate to the `/prod/alloy/latest` directory and upload the built `alloy.js` and `alloy.min.js` files to that directory as well.
