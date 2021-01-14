@@ -1,4 +1,4 @@
-This document provides a set of requirements and recommendations for CMPs to use when integrating with Adobe Experience Platform (AEP) Web SDK and through Adobe Experience Platform Launch.
+This document provides a set of requirements and recommendations for Consent Management Platforms (CMPs) to use when integrating with Adobe Experience Platform (AEP) Web SDK and through Adobe Experience Platform Launch.
 
 An example consent XDM is here: https://github.com/adobe/xdm/blob/master/components/datatypes/consent-preferences.example.1.json. Notice that there is a "consents" key at the top level. This key is NOT included in the options for the setConsent AEP Web SDK command.
 
