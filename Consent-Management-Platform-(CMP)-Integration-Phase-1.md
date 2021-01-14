@@ -8,7 +8,7 @@ The Adobe Experience Platform Web SDK will handle consent enforcement via its se
 * The CMP should allow customers to be notified when consent is loaded or updated.
 * When the consent is loaded or updated, customers should be able to map the consent preferences into XDM. 
 
-## Customer Bridge Code Example
+Customer Bridge Code Example
 
     var identityMap = { ... };
     CMP.whenConsentIsLoadedOrUpdated(function(categoriesString, collectedAt) {
@@ -42,3 +42,70 @@ The Adobe Experience Platform Web SDK will handle consent enforcement via its se
 # Platform Launch Integration without CMP Extension Support
 For a customer to integrate with Platform Launch without a CMP Extension, they will need to create a rule with a custom code event and an AEP Web SDK Set Consent action:
 ![](https://github.com/jonsnyder/images/blob/main/Custom%20Code%20Rule.png?raw=true)
+
+The custom code event would be configured like this:
+![](https://github.com/jonsnyder/images/blob/main/Custom%20Code%20Event.png?raw=true)
+
+Example customer bridge code:
+
+    CMP.whenConsentIsLoadedOrUpdated(function(categoriesString, collectedAt) {
+      var categories = categoriesString.split(",");
+      var consentsXdm = {
+        collect: {
+          val: categories.indexOf("abc") !== -1 ? "y" : "n"
+        },
+        personalize: {
+          content: {
+            val: categories.indexOf("def") !== -1 ? "y" : "n"
+          }
+        },
+        share: {
+          val: categories.indexOf("ghi") !== -1 ? "y" : "n"
+        },
+        metadata: {
+          time: collectedAt
+        }
+      };
+      trigger({ consents: consentsXdm });
+    });
+
+This creates a custom event that is triggered when consent is loaded or updated. The consentsXdm can be used inside a data element using "%event.consents%"
+
+![](https://github.com/jonsnyder/images/blob/main/Set%20Consent%20Action%20No%20CMP%20Extension.png?raw=true)
+
+# Platform Launch Extension Recommendations
+A step further is to provide an integration within a Launch extension. The CMP may already have a Platform Launch extension with conditions and other features. The recommendations here are to make integrating with the Web SDK easier for customers. This includes creating a data element type and an event inside your Platform Launch extension.
+
+Create a Data element type that resolves to the Adobe XDM standard. The data element should resolve to an object that would be in the "consents" key in xdm. (see https://github.com/adobe/xdm/blob/master/components/datatypes/consent-preferences.example.1.json)
+
+    {
+      collect: {
+        val: "y"
+      },
+      personalize: {
+        content: {
+          val: "n"
+        }
+      },
+      share: {
+        val: "y"
+      },
+      metadata: {
+        time: "2019-01-01T15:52:25+00:00"
+      }
+    }
+
+Provide a configuration UI for the data element, which allows customers to define a custom mapping. Some CMPs keep track of categories that the user has consented into. These categories need to be mapped to the consent XDM object "val" fields. Below is an example of what that might look like:
+![](https://github.com/jonsnyder/images/blob/main/Consent%20XDM%20Data%20Element.png?raw=true)
+
+This data element will be used by customers when using the AEP Web SDK setConsent action.
+![](https://github.com/jonsnyder/images/blob/main/Set%20Consent%20Action.png?raw=true)
+
+Create an event type that triggers when the consent is loaded or updated. Customers will use this event in a rule with a AEP Web SDK "Set Consent" action.
+![](https://github.com/jonsnyder/images/blob/main/Consent%20Rule.png?raw=true)
+
+
+
+This is an example screenshot of using the event inside a rule:
+
+
