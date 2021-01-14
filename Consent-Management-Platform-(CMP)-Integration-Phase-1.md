@@ -104,8 +104,3 @@ This data element will be used by customers when using the AEP Web SDK setConsen
 Create an event type that triggers when the consent is loaded or updated. Customers will use this event in a rule with a AEP Web SDK "Set Consent" action.
 ![](https://github.com/jonsnyder/images/blob/main/Consent%20Rule.png?raw=true)
 
-
-
-This is an example screenshot of using the event inside a rule:
-
-
