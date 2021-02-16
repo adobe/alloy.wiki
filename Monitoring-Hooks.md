@@ -24,6 +24,20 @@ Alloy will look for an array of objects in a global variable called `__alloyMoni
         // data.commandName
         // data.options
       },
+      // Added in version 2.4.0
+      onCommandResolved(data) {
+        // data.instanceName
+        // data.commandName
+        // data.options
+        // data.result
+      },
+      // Added in version 2.4.0
+      onCommandRejected(data) {
+        // data.instanceName
+        // data.commandName
+        // data.options
+        // data.error
+      },
       onBeforeNetworkRequest(data) {
         // data.instanceName
         // data.requestId
