@@ -16,3 +16,7 @@ Three Github Actions workflow are used for assisting in testing and deployment. 
 * What: The workflow will test that everything on prod is functioning as expected.
 * When: Helps ensure that production is stable.
 * Note: This is the only workflow that, when fails, will send a notification to Slack and email.
+
+4. Pre-Edge-Deploy 
+* When: This configuration will be used by the Edge team to test against prod.
+
