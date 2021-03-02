@@ -108,7 +108,7 @@ When using the NPM package, monitors can be specified in the createInstance func
 
 ```
 var monitor = {
-  onBeforeCommand: data => {
+  onBeforeCommand(data) {
     console.log(data);
   },
   ...
