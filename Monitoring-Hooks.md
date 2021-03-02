@@ -101,3 +101,22 @@ Parameter documentation:
 * data.componentName - The name of the component that generated the log message. (Optional)
 * data.level - The log level. ("log", "info", "warn", or "error")
 * data.arguments - The arguments of the log message.
+
+## Specifying monitors when using the NPM package
+
+When using the NPM package, monitors can be specified in the createInstance function like this:
+
+```
+var monitor = {
+  onBeforeCommand: data => {
+    console.log(data);
+  },
+  ...
+};
+var alloyLibrary = require("@adobe/alloy");
+var alloy = alloyLibrary.createInstance({ name: "alloy", monitors: [monitor] });
+alloy("config", { ... });
+alloy("sendEvent", { ... });
+```
+
+Monitors can also be specified using the global array `window.__alloyMonitors` as before.
