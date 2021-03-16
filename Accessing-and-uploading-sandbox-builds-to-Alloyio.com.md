@@ -1,4 +1,4 @@
-Access to Sandbox VM.
+**Access to Sandbox VM.**
 
 1. Access to Azure is required. Make sure you're added as a user to DMa/AEP Alloy PRD (AZR3315).
 1. Connect to Cisco VPN and SSH out on corp.
@@ -8,7 +8,7 @@ Access to Sandbox VM.
 * Save and wait 30 seconds.
 1. Use SFTP client to connect to host using your credentials. The host IP is listed under "alloyVM".
 
-Building and Uploading the Alloy sandbox.
+**Building and Uploading the Alloy sandbox.**
 
 1. Pull the latest version of Alloy on Main.
 1. Cd Into the sandbox directory and install the dependencies.
