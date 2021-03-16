@@ -6,7 +6,7 @@
 * Navigate to "@adobe.onmicrosoft.com/resource/subscriptions/*SUBSCRIPTION ID*/resourceGroups/Alloy/providers/Microsoft.Compute/virtualMachines/alloyioVM/networking"
 * Under the "Port_22" property, add IP to "Source IP addresses/CIDR ranges". 
 * Save and wait 30 seconds.
-1. Use SFTP client to connect to host using your credentials. The host IP is listed under "alloyVM".
+4. Use SFTP client to connect to host using your credentials. The host IP is listed under "alloyVM".
 
 **Building and Uploading the Alloy sandbox.**
 
