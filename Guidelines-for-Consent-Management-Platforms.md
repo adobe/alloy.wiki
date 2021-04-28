@@ -1,8 +1,10 @@
-This document provides a set of requirements and recommendations for Consent Management Platforms (CMPs) to use when integrating with Adobe Experience Platform (AEP) Web SDK and through Adobe Experience Platform Launch.
+This document provides a set of requirements and recommendations for Consent Management Platforms (CMPs) to use when integrating with Adobe Experience Platform (AEP) Web SDK with and without Adobe Experience Platform Launch. For those using a CMP, please refer to their documentation (i.e. Sourcepoint or OneTrust), or [Web SDK privacy documentation.](https://experienceleague.adobe.com/docs/experience-platform/edge/consent/supporting-consent.html)
 
-An example consent XDM is here: https://github.com/adobe/xdm/blob/master/components/datatypes/consent-preferences.example.1.json. Notice that there is a "consents" key at the top level. This key is NOT included in the options for the setConsent AEP Web SDK command.
+# Adobe Standard Consent
 
-The Adobe Experience Platform Web SDK will handle consent enforcement via its setConsent command. The setConsent command should be called on every page load when the consent is loaded or updated.
+Adobe uses a consent object format to keep track of consent. You will need to transform your consent data into this format. This format is referred to as Consent XDM. An example consent XDM is here: https://github.com/adobe/xdm/blob/master/components/datatypes/consent-preferences.example.1.json. Notice that there is a "consents" key at the top level. This key is NOT included in the options for the setConsent AEP Web SDK command.
+
+The Adobe Experience Platform Web SDK will handle consent enforcement via its setConsent command. The setConsent command should be called on every page load when the consent is loaded or updated. The consent XDM is passed to the setConsent command.
 
 # CMP Requirements for use with AEP Web SDK
 * The CMP should allow customers to be notified when consent is loaded or updated.
