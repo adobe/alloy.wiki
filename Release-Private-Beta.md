@@ -1,6 +1,7 @@
 
 ## Release Alloy
 1. Checkout branch in Alloy to release
+1. Update library name in implementation details?
 1. Increment version - first time: `npm version preminor --preid beta --no-git-tag-version`, after that: `npm version prerelease --preid beta --no-git-tag-version`
 1. Add changed files and commit.
 1. Install dependencies: `npm ci`
