@@ -7,16 +7,16 @@
 1. Install dependencies: `npm ci`
 1. Build alloy.js files: `npm run build`
 1. Upload them to CDN under a folder for the private beta.
-  1. `sftp -oHostKeyAlgorithms=+ssh-dss -oStrictHostKeyChecking=no sshacs@dxresources.ssh.upload.akamai.com:/prod/alloy`
-  1. `mkdir edge-destinations-beta`
-  1. `cd edge-destinations-beta`
-  1. `mkdir 2.7.0-beta.0`
-  1. `cd 2.7.0-beta.0`
-  1. `put ./dist/alloy.js`
-  1. `put ./dist/alloy.min.js`
+   1. `sftp -oHostKeyAlgorithms=+ssh-dss -oStrictHostKeyChecking=no sshacs@dxresources.ssh.upload.akamai.com:/prod/alloy`
+   1. `mkdir edge-destinations-beta`
+   1. `cd edge-destinations-beta`
+   1. `mkdir 2.7.0-beta.0`
+   1. `cd 2.7.0-beta.0`
+   1. `put ./dist/alloy.js`
+   1. `put ./dist/alloy.min.js`
 1. Test CDN urls
-  1. [https://cdn1.adoberesources.net/alloy/edge-destinations-beta/2.7.0-beta.0/alloy.js](https://cdn1.adoberesources.net/alloy/edge-destinations-beta/2.7.0-beta.0/alloy.js)
-  1. [https://cdn1.adoberesources.net/alloy/edge-destinations-beta/2.7.0-beta.0/alloy.min.js](https://cdn1.adoberesources.net/alloy/edge-destinations-beta/2.7.0-beta.0/alloy.min.js)
+   1. [https://cdn1.adoberesources.net/alloy/edge-destinations-beta/2.7.0-beta.0/alloy.js](https://cdn1.adoberesources.net/alloy/edge-destinations-beta/2.7.0-beta.0/alloy.js)
+   1. [https://cdn1.adoberesources.net/alloy/edge-destinations-beta/2.7.0-beta.0/alloy.min.js](https://cdn1.adoberesources.net/alloy/edge-destinations-beta/2.7.0-beta.0/alloy.min.js)
 
 ## Release the Extension
 1. Build files for NPM package which extension will use: `npm run prepublishOnly`
