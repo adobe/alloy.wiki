@@ -17,9 +17,9 @@
 1. Test CDN urls
    1. [https://cdn1.adoberesources.net/alloy/edge-destinations-beta/2.7.0-beta.0/alloy.js](https://cdn1.adoberesources.net/alloy/edge-destinations-beta/2.7.0-beta.0/alloy.js)
    1. [https://cdn1.adoberesources.net/alloy/edge-destinations-beta/2.7.0-beta.0/alloy.min.js](https://cdn1.adoberesources.net/alloy/edge-destinations-beta/2.7.0-beta.0/alloy.min.js)
+1. Build files for NPM package which extension will use: `npm run prepublishOnly`
 
 ## Release the Extension
-1. Build files for NPM package which extension will use: `npm run prepublishOnly`
 1. Checkout branch in reactor-extension-alloy.
 1. First time only: Change @adobe/alloy "version" to "../alloy" (This assumes that alloy and reactor-extension-alloy directories are siblings).
 1. First time only: Update extension.json to have a different name.
