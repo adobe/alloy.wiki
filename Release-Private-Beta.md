@@ -30,3 +30,6 @@
 1. Upload extension.
 1. Release extension to private.
 1. Work with Launch team to add the extension to other orgs.
+
+## Released Names for edge-destinations-beta
+1. adobe-alloy-edb: Experience Platform International
