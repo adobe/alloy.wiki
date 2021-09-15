@@ -21,6 +21,7 @@
 
 ## Release the Extension
 1. Checkout branch in reactor-extension-alloy.
+1. Run `npm ci`
 1. First time only: Change @adobe/alloy "version" to "../alloy" (This assumes that alloy and reactor-extension-alloy directories are siblings).
 1. First time only: Update extension.json to have a different name.
 1. Increment version - first time: `npm version preminor --preid beta --no-git-tag-version`, after that: `npm version prerelease --preid beta --no-git-tag-version`
