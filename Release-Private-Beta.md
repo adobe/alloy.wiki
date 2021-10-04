@@ -33,4 +33,6 @@
 
 ## Released Names for edge-destinations-beta
 1. adobe-alloy-edb: Experience Platform International
-2. adobe-alloy-edb2: Luma ACxP
+1. adobe-alloy-edb2: Luma ACxP
+1. adobe-alloy-edb3: SANOMA OYJ
+1. adobe-alloy-edg4: Experience Edge Early Access
