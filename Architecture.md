@@ -33,11 +33,9 @@ A utility or constant does not need to be in active use by more than one compone
 
 Utilities should never be used to communicate or share state across components.
 
-## Orchestration
+## Lifecycle Hooks
 
-### Lifecycle Hooks
-
-As mentioned previously, Core is the orchestrator of the library. When a command is executed or a response received from the server, Core ensures all components receive the information they need and allows components to take action on that information. Core does this through lifecycle hooks. Notably, components can also trigger lifecycle hooks to coordinate with other components.
+As mentioned previously, Core is the orchestrator of the library. When a command is executed or a response received from the server, Core ensures all components receive the information they need and take action on that information. Core does this through lifecycle hooks. Notably, components can also trigger lifecycle hooks to coordinate with other components.
 
 Lifecycle hooks must be explicitly declared and exposed by Core to components. This is to ensure all lifecycle hooks are well-known and easily discoverable by developers. Hopefully, it also prompts thorough conversation about cross-component impacts when lifecycle hooks are added, modified, or removed.
 
