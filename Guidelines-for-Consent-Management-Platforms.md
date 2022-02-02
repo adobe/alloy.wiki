@@ -2,7 +2,7 @@ This document provides a set of requirements and recommendations for Consent Man
 
 # Adobe Standard Consent
 
-Adobe uses a consent object format to keep track of consent. You will need to transform your consent data into this format. This format is referred to as Consent XDM. An example consent XDM [can be found in the XDM documentation repo](https://github.com/adobe/xdm/blob/master/docs/reference/datatypes/consent-preferences.schema.md#consent-for-privacy-personalization-and-marketing-preferences-exampleº (you should omit the `xdm:` prefix on each object key). Notice that there is a "consents" key at the top level. This key is NOT included in the options for the setConsent AEP Web SDK command.
+Adobe uses a consent object format to keep track of consent. You will need to transform your consent data into this format. This format is referred to as Consent XDM. An example consent XDM [can be found in the XDM documentation repo](https://github.com/adobe/xdm/blob/master/docs/reference/datatypes/consent-preferences.schema.md#consent-for-privacy-personalization-and-marketing-preferences-example) (you should omit the `xdm:` prefix on each object key). Notice that there is a "consents" key at the top level. This key is NOT included in the options for the setConsent AEP Web SDK command.
 
 The Adobe Experience Platform Web SDK will handle consent enforcement via its setConsent command. The setConsent command should be called on every page load when the consent is loaded or updated. The consent XDM is passed to the setConsent command.
 
