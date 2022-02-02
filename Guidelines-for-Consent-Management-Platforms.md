@@ -78,7 +78,7 @@ This creates a custom event that is triggered when consent is loaded or updated.
 # Platform Launch Extension Recommendations
 A step further is to provide an integration within a Launch extension. The CMP may already have a Platform Launch extension with conditions and other features. The recommendations here are to make integrating with the Web SDK easier for customers. This includes creating a data element type and an event inside your Platform Launch extension.
 
-Create a Data element type that resolves to the Adobe XDM standard. The data element should resolve to an object that would be in the "consents" key in xdm. (see https://github.com/adobe/xdm/blob/master/components/datatypes/consent-preferences.example.1.json)
+Create a Data element type that resolves to the Adobe XDM standard. The data element should resolve to an object that would be in the "consents" key in xdm. (see [example in the XDM documentation repo](https://github.com/adobe/xdm/blob/master/docs/reference/datatypes/consent-preferences.schema.md#consent-for-privacy-personalization-and-marketing-preferences-example))
 
     {
       collect: {
