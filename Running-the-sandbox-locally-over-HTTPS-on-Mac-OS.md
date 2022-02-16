@@ -30,7 +30,7 @@ Visit https://alloyio.com:3000/ to see your https site.
 Install mkcert, Nginx, and create the certificate
 ```
 brew install mkcert
-brew install Nginx
+brew install nginx
 cd sandbox
 mkcert "alloyio.com"
 ```
