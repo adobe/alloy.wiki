@@ -1,7 +1,7 @@
 
-## Using HTTPS option in react-scripts
+In certain testing scenarios it can be important to test using a SSL cert. `mkcert` makes this easy to do locally. Here are instructions to use react-scripts and run with a non-standard port, or use Nginx to use the default 443 port with multiple domains.
 
-In certain testing scenarios it can be important to test using a SSL cert. `mkcert` makes this easy to do locally. Use the following steps to setup your local environment to test cross-domain iframe requests. If you only need one domain, skip the alternate-alloyio.com steps. Remember to remove your /etc/hosts entry for alloyio.com if you want to go back to the live sandbox.
+## Using HTTPS option in react-scripts
 
 Install mkcert and create a certificate
 ```
@@ -65,7 +65,7 @@ cd sandbox
 PORT=3000 npm start
 ```
 
-Visit https://alloy.com
+Visit https://alloyio.com
 
 To stop Nginx, run:
 ```
