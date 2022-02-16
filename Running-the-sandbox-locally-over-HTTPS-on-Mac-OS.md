@@ -23,7 +23,7 @@ HTTPS=true SSL_CRT_FILE=./alloyio.com.pem SSL_KEY_FILE=./alloyio.com-key.pem HOS
 Visit https://alloyio.com:3000/ to see your https site.
 
 
-Make sure that the cookies can be written to the alternate-alloyio.com domain from inside the iframe.
+
 
 ## Using Nginx proxy pass
 
@@ -74,4 +74,4 @@ sudo nginx -s stop
 
 ## Testing cross-domain features
 
-You can run a second sandbox locally with a different domain name. Follow the steps above for a different domain name to have two running at the same time. This is especially useful for testing cross-domain iframe scenarios. For example setup an alternate domain and then hit `/iframed.html`.
+You can run a second sandbox locally with a different domain name. Follow the steps above for a different domain name to have two running at the same time. This is especially useful for testing cross-domain iframe scenarios. For example setup an alternate domain and then hit `/iframed.html`, and make sure cookies can be written on the alternate domain.
