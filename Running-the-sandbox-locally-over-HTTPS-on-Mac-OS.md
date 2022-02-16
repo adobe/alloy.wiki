@@ -20,3 +20,4 @@ HTTPS=true SSL_CRT_FILE=./alloyio.com+1.pem SSL_KEY_FILE=./alloyio.com+1-key.pem
 ```
 
 Visit https://alternate-alloyio.com:3001/iframed.html
+Make sure that the cookies can be written to the alternate-alloyio.com domain from inside the iframe.
