@@ -24,7 +24,7 @@ Only Adobe employees are eligible to publish new versions.
 Congratulations! You've published a new version. Now, be sure to [release a new version of the Launch extension](https://github.com/adobe/reactor-extension-alloy/wiki/Publishing-a-New-Version).
 
 ### Troubleshooting
-In the unlikely event of a failure during a deploy, the deploy script can be re-run. Simply click the re-run button at the top right of the GitHub Action details page. The deploy script has been built to check at each step to see if that step has already run successfully, so rerunning the script is safe. Alternately, for "alpha" or "beta" releases, you can manually run the "Trigger Deployment" workflow to release an incremented prerelease version.
+In the unlikely event of a failure during a deploy, the deploy script can be re-run. Simply manually start the "deployRelease" workflow with the correct version number. The deploy script has been built to check at each step to see if that step has already run successfully, so rerunning the script is safe. Alternately, for "alpha" or "beta" releases, you can manually run the "Trigger Deployment" workflow to release an incremented prerelease version.
 
 If the release process is still not working, follow the manual steps below:
 1. Make sure you don't have an active release card (i.e. a card in the Alpha or Beta columns). We don't want the commits from these manual steps to trigger a new release.
