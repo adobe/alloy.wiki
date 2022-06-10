@@ -1,6 +1,6 @@
 **Access to Sandbox VM.**
 
-1. Access to Azure is required. Make sure you're added as a user to DMa/AEP Alloy PRD (AZR3315).
+1. Access to Azure is required. Make sure you're added as a user to DMa/AEP Alloy PRD.
 1. Connect to Cisco VPN and SSH out on corp.
 1. Check if your VPN/SSH session IP is added to the whitelist. 
 * Navigate to "@adobe.onmicrosoft.com/resource/subscriptions/*SUBSCRIPTION ID*/resourceGroups/Alloy/providers/Microsoft.Compute/virtualMachines/alloyioVM/networking"
