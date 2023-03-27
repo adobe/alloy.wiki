@@ -18,7 +18,7 @@ Only Adobe employees are eligible to publish new versions.
 ### Release the production version
 1. Ensure the release notes have been merged.
 1. Navigate to the [Release Project](https://github.com/adobe/alloy/projects/7). Drag the release card to the "Release" column.
-1. Navigate to the [Actions tab]((https://github.com/adobe/alloy/actions). Approve the production deployment.
+1. Navigate to the [Actions tab](https://github.com/adobe/alloy/actions). Approve the production deployment.
 1. Ensure the deploy action completes successfully.
 
 Congratulations! You've published a new version. Now, be sure to [release a new version of the Launch extension](https://github.com/adobe/reactor-extension-alloy/wiki/Publishing-a-New-Version).
