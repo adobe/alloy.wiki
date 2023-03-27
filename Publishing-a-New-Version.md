@@ -5,7 +5,7 @@ Only Adobe employees are eligible to publish new versions.
 1. Wait for the workflow to complete.
 
 ### Release alpha versions
-1. Navigate to the [Release Project](https://github.com/adobe/reactor/projects/7). Drag the card that was just created from the "New" column to the "Alpha" column. Alpha releases are used before the planned version is feature complete. This step can be skipped if the version is already feature complete.
+1. Navigate to the [Release Project](https://github.com/adobe/alloy/projects/7). Drag the card that was just created from the "New" column to the "Alpha" column. Alpha releases are used before the planned version is feature complete. This step can be skipped if the version is already feature complete.
 1. Ensure the deploy action completes successfully.
 1. Test features and fix any bugs with pull requests. New commits on main will trigger a new alpha version automatically.
 
