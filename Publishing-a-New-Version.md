@@ -5,6 +5,7 @@ Only Adobe employees are eligible to publish new versions.
 1. Wait for the workflow to complete.
 
 ### Release alpha versions
+1. Skip to next section if all features for the release have already been merged.
 1. Navigate to the [Release Project](https://github.com/adobe/alloy/projects/7). Drag the card that was just created from the "New" column to the "Alpha" column. Alpha releases are used before the planned version is feature complete. This step can be skipped if the version is already feature complete.
 1. Ensure the deploy action completes successfully.
 1. Test features and fix any bugs with pull requests. New commits on main will trigger a new alpha version automatically.
@@ -12,11 +13,12 @@ Only Adobe employees are eligible to publish new versions.
 ### Release beta versions
 1. Navigate to the [Release Project](https://github.com/adobe/alloy/projects/7). Drag the release card to the "Beta" column. Beta releases are used when the planned version is feature complete.
 1. Ensure the deploy action completes successfully.
-1. Fork https://git.corp.adobe.com/AdobeDocs/experience-platform.en if you haven't already, add release notes to `help/edge/release-notes.md` (usually determined by looking through merged pull requests and commits), then create a pull request against the main fork.
+1. Check the release notes on GitHub for the alpha and beta releases. Remove anything that shouldn't be user facing by adding the label "ignore-for-release" to the PRs. Update the title of any other PRs with something that is user facing (try to use past tense.) For any releases that should be updated, you can re-generate the release notes by: edit the release, delete the existing notes, click the auto-generate button, click save.
+1. Ping Vlad Falon on the alloy-docs slack channel with a link to the release notes on GitHub, along with the intended release date. Ask him to create a release notes PR.
 1. Test features and fix any bugs with pull requests. New commits on main will trigger a new alpha version automatically.
 
 ### Release the production version
-1. Ensure the release notes have been merged.
+1. Ensure the release notes have been merged and any documentation for released features.
 1. Navigate to the [Release Project](https://github.com/adobe/alloy/projects/7). Drag the release card to the "Release" column.
 1. Navigate to the [Actions tab](https://github.com/adobe/alloy/actions). Approve the production deployment.
 1. Ensure the deploy action completes successfully.
