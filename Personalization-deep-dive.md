@@ -79,3 +79,10 @@ After propositions are rendered, a display notification is sent to experience ed
 
 As mentioned previously, scope type view propositions are saved in a view cache. If you call sendEvent again with xdm.web.webPageDetails.viewName set, the propositions for that view will be rendered. This rendering will be done before sending the event. The event will also include the display notifications for the propositions that were rendered.
 
+## Proposition items
+
+Propositions have a set of items that contain the information needed for rendering. The item has a schema and data. The schema tells what kind of item it is and the data has the specific details. In the code, rendering has been organized by schema. Each schema has its own processing code. An item processor accepts an item, and returns an object with the following fields:
+* "render" - function - The async render function to call to render the item.
+* "setRenderAttempted" - boolean - This controls the renderAttempted flag within the returned propositions.
+* "includeInNotification" - boolean - This controls whether or not to include this proposition in a display notification.
+* "onlyRenderThis" - boolean - This is used for redirect item rendering so that only the redirect is rendered.
