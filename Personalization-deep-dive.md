@@ -74,3 +74,8 @@ After a sendEvent completes it returns the propositions in two keys:
 ## Display notifications
 
 After propositions are rendered, a display notification is sent to experience edge so that the personalization providers can know that the user actually saw the notification. Display notifications record which propositions were rendered by echoing back the id, scope, and scopeDetails from the original proposition. This data is recorded as an array in xdm._experience.decisioning.propositions.
+
+## Single page application (SPA)
+
+As mentioned previously, scope type view propositions are saved in a view cache. If you call sendEvent again with xdm.web.webPageDetails.viewName set, the propositions for that view will be rendered. This rendering will be done before sending the event. The event will also include the display notifications for the propositions that were rendered.
+
