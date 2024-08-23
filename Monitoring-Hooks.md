@@ -67,6 +67,17 @@ Alloy will look for an array of objects in a global variable called `__alloyMoni
         // data.level
         // data.arguments
       }
+      onContentRendering(data) {
+        // data.instanceName
+        // data.componentName
+        // data.payload
+        // data.status
+      },
+      onContentHiding(data) {
+        // data.instanceName
+        // data.componentName
+        // data.status
+      }
     });
   </script>
   <script>
@@ -101,6 +112,7 @@ Parameter documentation:
 * data.componentName - The name of the component that generated the log message. (Optional)
 * data.level - The log level. ("log", "info", "warn", or "error")
 * data.arguments - The arguments of the log message.
+* data.status - The Personalization component notifies the status of rendering, it can have different values, like: `rendering-started`, `no-offers`, `rendering-failed`, `rendering-succeeded`, `rendering-redirect`.
 
 ## Specifying monitors when using the NPM package
 
