@@ -1,6 +1,6 @@
 You can handle intermittent connectivity in Web SDK by catching sendEvent failures and queueing them for later. This code can be used to queue events that fail for later. The `RETRY_INTERVAL` in the code can be changed to the interval that you would like to use.
 
-```
+```js
 const queuedEvents = [];
 const RETRY_INTERVAL = 5000; // 5 seconds
 
@@ -37,7 +37,7 @@ const sendEventWithQueuedFailures = (options) => {
 
 You'll notice the code above is saving the actualTimestamp as part of the data payload when events are queued. This is so that we can record the timestamp when the event occurred and not when it was successfully sent. To make this work, you'll also need to add this code to your onBeforeEventSend so that the actualTimestamp is used for the event.
 
-```
+```js
 if (content.data?.actualTimestamp) {
   content.xdm.timestamp = content.data.actualTimestamp;
   delete content.data.actualTimestamp;
