@@ -21,11 +21,11 @@ const trySendingQueuedFailures = () => {
 
 // use this instead of alloy("sendEvent", options);
 const sendEventWithQueuedFailures = (options) => {
+  const actualTimestamp = new Date().toISOString();
   if (queuedEvents.length > 0) {
     console.log("There are already queued events, so this event will be sent after those succeed.", options);
     queuedEvents.push({...options, data: { ...(options.data || {}), actualTimestamp }});
   } else {
-    const actualTimestamp = new Date().toISOString();
     alloy("sendEvent", options).catch(() => {
       console.log("Event failed to send. Queueing...", options);
       queuedEvents.push({...options, data: { ...(options.data || {}), actualTimestamp }});
