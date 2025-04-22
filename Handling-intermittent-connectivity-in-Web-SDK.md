@@ -26,9 +26,7 @@ const sendEventWithQueuedFailures = (options) => {
     queuedEvents.push({...options, data: { ...(options.data || {}), actualTimestamp }});
   } else {
     const actualTimestamp = new Date().toISOString();
-    alloy("sendEvent", {
-      xdm
-    }).catch(() => {
+    alloy("sendEvent", options).catch(() => {
       console.log("Event failed to send. Queueing...", options);
       queuedEvents.push({...options, data: { ...(options.data || {}), actualTimestamp }});
       setTimeout(trySendingQueuedFailures, RETRY_INTERVAL);
