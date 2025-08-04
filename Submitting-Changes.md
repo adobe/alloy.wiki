@@ -16,6 +16,8 @@ Include the following sections:
 1. **Development Tasks** - Break down the necessary code changes into the smallest releasable pieces. Include a plan for who will be doing the work and a rough timeline. Call out any dependencies on other teams.
 1. **Test Plan** - Include test-cases and steps for manual and automated tests. What setup is required for the test? What existing functionality could be affected by this change that we should verify?
 
+As development on this feature continues and things change, be sure to keep this document updated.
+
 ### 2. Web SDK team to review
 
 This may be most effective as a meeting. If within Adobe, schedule a meeting with the Web SDK engineers and product manager to review the issue, and give feedback. If outside of Adobe we can review the Github issue using comments on the issue or if something larger we can setup a meeting to discuss. Incorporate feedback from comments or the meeting into the design until the Web SDK team approves the change.
