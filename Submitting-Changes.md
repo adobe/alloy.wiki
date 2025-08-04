@@ -6,6 +6,8 @@ All third-party contributions to this project must be accompanied by a signed co
 
 Web SDK accepts pull requests from other organizations within Adobe and from organizations and people outside of Adobe. The following process outlines how to work through contributions. For a small bug request, a simple Pull Request may be sufficient, but following this full process ensures good communication and understanding before work is commenced.
 
+This is the same process that the Web SDK team follows internally. For approved changes from outside teams, a member of the Web SDK team will be assigned as the "Mentor" that will be the contact for all PR reviews, and ad-hoc questions.
+
 ### 1. Create a GitHub issue
 
 Include the following sections:
@@ -20,7 +22,7 @@ As development on this feature continues and things change, be sure to keep this
 
 ### 2. Web SDK team to review
 
-This may be most effective as a meeting. If within Adobe, schedule a meeting with the Web SDK engineers and product manager to review the issue, and give feedback. If outside of Adobe we can review the Github issue using comments on the issue or if something larger we can setup a meeting to discuss. Incorporate feedback from comments or the meeting into the design until the Web SDK team approves the change.
+This may be most effective as a meeting. If within Adobe, schedule a meeting with the Web SDK engineers and product manager to review the issue, and give feedback. If outside of Adobe we can review the Github issue using comments on the issue or if something larger we can setup a meeting to discuss. Incorporate feedback from comments or the meeting into the design until the Web SDK team approves the change. At this point someone on the Web SDK team will be assigned as a "Mentor" to be the point of contact for questions and changes.
 
 ### 3. Documentation
 
