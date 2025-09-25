@@ -44,9 +44,9 @@ If the release process is still not working, follow the manual steps below:
 1. Run `git tag -a "v${version}" -m "${version}"` replacing ${version}
 1. Run `git push origin v${version}`
 1. Run `npm run build`
-1. Obtain Akamai NetStorage Upload capabilities by sending a request to Jeffrey Walter or Joel Stachowicz and include your public RSA key. This is normally found in `~/.ssh/id_rsa.pub`. If you don't have a key, you'll need to generate one by running `ssh-keygen -t rsa -b 2048 -C "your_email@example.com"`. (NetStorage only works with 2048 bit key length).
-1. Run `sftp -oHostKeyAlgorithms=+ssh-dss -oStrictHostKeyChecking=no sshacs@dxresources.ssh.upload.akamai.com:/prod/alloy`
-1. In the sftp prompt, run `mkdir ${version}`, `cd ${version}`, `put ./dist/alloy.js`, `put ./dist/alloy.min.js`, and `bye` replacing ${version}.
+1. Obtain Akamai NetStorage Upload capabilities by sending a request to Jeffrey Walter or Joel Stachowicz and include your public RSA key. This is normally found in `~/.ssh/id_rsa.pub`. If you don't have a key, you'll need to generate one by running `ssh-keygen -t rsa -b 2048 -C "your_email@example.com"`. (NetStorage only works with 2048 bit key length). You can grab the alloy-bot key by grabbing the CDN key from the secret store [https://wiki.corp.adobe.com/display/AEPLT/Alloy+Bot+and+Secrets]. Make sure there is a newline at the end of the file, and set the file permission to 400.
+1. Run `sftp -oHostKeyAlgorithms=+ssh-dss -oStrictHostKeyChecking=no sshacs@dxresources.ssh.upload.akamai.com:/prod/alloy` (If using a different key than id_rsa you can include `-i path/to/private/key`)
+1. In the sftp prompt, run `mkdir ${version}`, `cd ${version}`, `put ./dist/alloy.js`, `put ./dist/alloy.min.js`, `put ./dist/alloyServiceWorker.js`, `put ./dist/alloyServiceWorker.min.js`, and `bye` replacing ${version}.
 1. Ensure the files are available on the CDN. https://cdn1.adoberesources.net/alloy/${version}/alloy.js, and https://cdn1.adoberesources.net/alloy/${version}/alloy.min.js
 1. Navigate to [Draft a new release](https://github.com/adobe/alloy/releases/new).
 1. Type the version number in the tag field.
