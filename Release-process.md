@@ -1,5 +1,3 @@
-# Publishing a new version
-
 The majority of our release process is automated by the [changesets](https://github.com/changesets/changesets) tool and our [changeset-publish.yml](https://github.com/adobe/alloy/blob/main/.github/workflows/changeset-publish.yml) GitHub Actions workflow.
 
 ## What is a changeset?
@@ -44,6 +42,8 @@ Then create the PR and merge it into `main`.
 This will move the publish process into "beta" mode. The version will be bumped to a number like `2.31.1-beta.1` and published to the `beta` and `next` npm tags.
 
 "Beta" means "we have finalized the feature set for the release and are not expecting any more changes, other than fixes for bugs found." This means that only changes with an empty changeset can be merged into `main`. This is enforced by the [changeset-beta-merge-guard.yml](https://github.com/adobe/alloy/blob/main/.github/workflows/changeset-beta-merge-guard.yml) GitHub Actions workflow.
+
+If we are already in "beta" mode, then you do not need to do any of this. Just merge the PR and it will be automatically published.
 
 ### …release a stable version
 
