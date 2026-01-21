@@ -20,30 +20,14 @@ If your changes are not the kind to be mentioned in the release notes, like a te
 pnpm changeset --empty
 ```
 
+> [!NOTE]
+> Only changes with a non-empty changeset are published. If a change only has an empty changeset (or no written changeset at all), it will not be published.
+
 ## I want to…
 
-### …release an alpha version
+### …release an beta version
 
-Good news! You don't need to do anything. "alpha" prerelease mode is the default mode. When not in beta, alpha releases happen with every merge to `main`. They are published to the `alpha` and `next` npm tags.
-
-### …release a beta version
-
-First, you need to set the prerelease mode to `beta`.
-
-```bash
-git switch main
-git switch --create 2.31.1-beta
-pnpm changeset pre enter beta
-git push origin 2.31.1-beta
-```
-
-Then create the PR and merge it into `main`.
-
-This will move the publish process into "beta" mode. The version will be bumped to a number like `2.31.1-beta.1` and published to the `beta` and `next` npm tags.
-
-"Beta" means "we have finalized the feature set for the release and are not expecting any more changes, other than fixes for bugs found." This means that only changes with an empty changeset can be merged into `main`. This is enforced by the [changeset-beta-merge-guard.yml](https://github.com/adobe/alloy/blob/main/.github/workflows/changeset-beta-merge-guard.yml) GitHub Actions workflow.
-
-If we are already in "beta" mode, then you do not need to do any of this. Just merge the PR and it will be automatically published.
+Good news! You don't need to do anything. "beta" prerelease mode is the default mode. Beta releases happen with every merge to `main`. They are published to the `beta` and `next` npm tags.
 
 ### …release a stable version
 
@@ -60,7 +44,7 @@ Then create the PR and merge it into `main`.
 
 This will move the publish process into "stable" mode. The version will be bumped to a number like `2.31.1` and published to the `latest` npm tag.
 
-After the PR is merged and the version is published, the publish process will automatically move back to "alpha" mode, ensuring that we are always releasing new versions.
+After the PR is merged and the version is published, the publish process will automatically move back to prerelease mode using the `beta` tag, ensuring that we are always releasing new versions.
 
 ### …edit the release notes after a changeset has been merged.
 
@@ -70,21 +54,20 @@ No problem! Since changeset files are just markdown files, just edit the corresp
 
 When you merge a PR into `main`, the [changeset-publish.yml](https://github.com/adobe/alloy/blob/main/.github/workflows/changeset-publish.yml) GitHub Actions workflow is triggered. Here's what happens:
 
-1. The workflow determins the release mode (alpha/beta/stable) and the version number.
+1. The workflow determines the release mode (prerelease/stable) and the version number.
 
 2. The workflow requests approval to publish the new version.
 
 3. Once approved, the workflow runs `pnpm changeset version` to bump package versions and update [`CHANGELOG.md`](https://github.com/adobe/alloy/blob/main/CHANGELOG.md) files based on the pending changesets.
 
 4. The packages are built and published to npm with the appropriate tags:
-   - Alpha → `alpha` and `next` tags
-   - Beta → `beta` and `next` tags
+   - Prerelease → `beta` and `next` tags
    - Stable → `latest` tag
 
 5. Browser-related artifacts are uploaded to the CDN.
 
 6. A GitHub Release is created with the release notes extracted from [`CHANGELOG.md`](https://github.com/adobe/alloy/blob/main/CHANGELOG.md).
 
-7. For stable releases only, the workflow automatically re-enters alpha prerelease mode so we're ready for the next development cycle.
+7. For stable releases only, the workflow automatically re-enters `beta` prerelease mode so we're ready for the next development cycle.
 
 All of these steps are automated. The only manual step is approving the publish in the GitHub Actions UI.
