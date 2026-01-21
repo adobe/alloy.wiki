@@ -1,55 +1,89 @@
-Only Adobe employees are eligible to publish new versions.
 
-### Initialize a version
-1. Navigate to the [Initialize Intended Release Workflow](https://github.com/adobe/alloy/actions/workflows/initializeRelease.yml) on GitHub. Click "Run workflow".  Choose "main" as the branch, and type in the appropriate release type (major, minor, or patch).
-1. Wait for the workflow to complete.
+The majority of our release process is automated by the [changesets](https://github.com/changesets/changesets) tool and our [changeset-publish.yml](.github/workflows/changeset-publish.yml) GitHub Actions workflow.
 
-### Release alpha versions
-1. Skip to next section if all features for the release have already been merged.
-1. Navigate to the [Release Project](https://github.com/adobe/alloy/projects/7). Drag the card that was just created from the "New" column to the "Alpha" column. Alpha releases are used before the planned version is feature complete. This step can be skipped if the version is already feature complete.
-1. Ensure the deploy action completes successfully.
-1. Test features and fix any bugs with pull requests. New commits on main will trigger a new alpha version automatically.
+## What is a changeset?
 
-### Release beta versions
-1. Navigate to the [Release Project](https://github.com/adobe/alloy/projects/7). Drag the release card to the "Beta" column. Beta releases are used when the planned version is feature complete.
-1. Ensure the deploy action completes successfully.
-1. Check the release notes on GitHub for the alpha and beta releases. Remove anything that shouldn't be user facing by adding the label "ignore-for-release" to the PRs. Update the title of any other PRs with something that is user facing (try to use past tense.) For any releases that should be updated, you can re-generate the release notes by: edit the release, delete the existing notes, click the auto-generate button, click save.
-1. Ping Vlad Falon on the alloy-docs slack channel with a link to the release notes on GitHub, along with the intended release date. Ask him to create a release notes PR.
-1. Test features and fix any bugs with pull requests. New commits on main will trigger a new alpha version automatically.
+A changeset is a small markdown file in the `.changeset/` directory that describes the changes in a release. It is used to generate the changelog and the version bump. There is one changeset file for each "set of changes" i.e. a pull request. Every pull request requires a changeset file (enforced by the [changeset bot](https://github.com/apps/changeset-bot)).
 
-### Release the production version
-1. Ensure the release notes have been merged and any documentation for released features.
-1. Navigate to the [Release Project](https://github.com/adobe/alloy/projects/7). Drag the release card to the "Release" column.
-1. Navigate to the [Actions tab](https://github.com/adobe/alloy/actions). Approve the production deployment.
-1. Ensure the deploy action completes successfully.
+If your PR is a consumer-facing change and should be mentioned in the release notes, create a changeset file like this:
 
-Congratulations! You've published a new version. Now, be sure to [release a new version of the Launch extension](https://github.com/adobe/reactor-extension-alloy/wiki/Publishing-a-New-Version).
+```bash
+pnpm changeset
+```
 
-### Troubleshooting
-In the unlikely event of a failure during a deploy, the deploy script can be re-run. Simply manually start the "deployRelease" workflow with the correct version number. The deploy script has been built to check at each step to see if that step has already run successfully, so rerunning the script is safe. Alternately, for "alpha" or "beta" releases, you can manually run the "Trigger Deployment" workflow to release an incremented prerelease version.
+The changeset cli will prompt you for the type of change (patch/minor/major), the affected packages (`@adobe/alloy`? `@adobe/alloy-core`? `@adobe/alloy-sandbox-browser`?) and a short summary of the changes.
 
-If the release process is still not working, follow the manual steps below:
-1. Make sure you don't have an active release card (i.e. a card in the Alpha or Beta columns). We don't want the commits from these manual steps to trigger a new release.
-1. Make sure you're on the `main` branch and have pulled the latest changes.
-1. Run `npm ci` to ensure you have the latest dependencies.
-1. Version and tag Alloy by running `npm version major/minor/patch --git-tag-version=false`. Whether you use `major`, `minor`, or `patch` depends on what has changed since the last release and how that matches [semantic versioning](https://semver.org/). We don't want to tag the version because we need to update the dev dependency in package.json so that the automated tests run against the correct NPM version.
-1. Run `git add package.json package-lock.json`.
-1. Run `git commit -m "${version}"` where ${version} is the version
-1. Run `git push origin main`.
-1. We do not have a manual method for updating NPM. If GitHub Actions are not working, and you absolutely need to release, contact Simon Macdonald for assistance. The @adobe org secret required for uploading to NPM is shared to the repo, but we cannot access it outside of a Github workflow. There is a workflow that you can use to publish to NPM. Navigate to the [Publish to NPM](https://github.com/adobe/alloy/actions/workflows/publish-to-npm.yaml) workflow action, and click the Run Workflow button, selecting 'main' as the branch.
-1. Run `npm install @adobe/alloy@${version} --save-dev` replacing ${version} with the new version.
-1. Run `git add package.json package-lock.json`
-1. Run `git commit -m "update self devDependency to ${version}"` replacing ${version}
-1. Run `git push origin main`
-1. Run `git tag -a "v${version}" -m "${version}"` replacing ${version}
-1. Run `git push origin v${version}`
-1. Run `npm run build`
-1. Obtain Akamai NetStorage Upload capabilities by sending a request to Jeffrey Walter or Joel Stachowicz and include your public RSA key. This is normally found in `~/.ssh/id_rsa.pub`. If you don't have a key, you'll need to generate one by running `ssh-keygen -t rsa -b 2048 -C "your_email@example.com"`. (NetStorage only works with 2048 bit key length). You can grab the alloy-bot key by grabbing the CDN key from the secret store [https://wiki.corp.adobe.com/display/AEPLT/Alloy+Bot+and+Secrets]. Make sure there is a newline at the end of the file, and set the file permission to 400.
-1. Run `sftp -oHostKeyAlgorithms=+ssh-dss -oStrictHostKeyChecking=no sshacs@dxresources.ssh.upload.akamai.com:/prod/alloy` (If using a different key than id_rsa you can include `-i path/to/private/key`)
-1. In the sftp prompt, run `mkdir ${version}`, `cd ${version}`, `put ./dist/alloy.js`, `put ./dist/alloy.min.js`, `put ./dist/alloyServiceWorker.js`, `put ./dist/alloyServiceWorker.min.js`, and `bye` replacing ${version}.
-1. Ensure the files are available on the CDN. https://cdn1.adoberesources.net/alloy/${version}/alloy.js, and https://cdn1.adoberesources.net/alloy/${version}/alloy.min.js (This can take 5 minutes or so)
-1. Navigate to [Draft a new release](https://github.com/adobe/alloy/releases/new).
-1. Type the version number in the tag field.
-1. Type a title and description for the release.
-1. Add `alloy.js` and `alloy.min.js` files from the ./dist directory.
+Then commit the changeset file and push it to your branch.
 
+If your changes are not the kind to be mentioned in the release notes, like a testing change or a dependency update, create an empty changeset file instead.
+
+```bash
+pnpm changeset --empty
+```
+
+## I want to…
+
+### …release an alpha version
+
+Good news! You don't need to do anything. "alpha" prerelease mode is the default mode. When not in beta, alpha releases happen with every merge to `main`. They are published to the `alpha` and `next` npm tags.
+
+### …release a beta version
+
+First, you need to set the prerelease mode to `beta`.
+
+```bash
+git switch main
+git switch --create 2.31.1-beta
+pnpm changeset pre enter beta
+git push origin 2.31.1-beta
+```
+
+Then create the PR and merge it into `main`.
+
+This will move the publish process into "beta" mode. The version will be bumped to a number like `2.31.1-beta.1` and published to the `beta` and `next` npm tags.
+
+"Beta" means "we have finalized the feature set for the release and are not expecting any more changes, other than fixes for bugs found." This means that only changes with an empty changeset can be merged into `main`. This is enforced by the [changeset-beta-merge-guard.yml](.github/workflows/changeset-beta-merge-guard.yml) GitHub Actions workflow.
+
+### …release a stable version
+
+First, you need to set the prerelease mode to `stable`.
+
+```bash
+git switch main
+git switch --create 2.31.1
+pnpm changeset pre exit
+git push origin 2.31.1
+```
+
+Then create the PR and merge it into `main`.
+
+This will move the publish process into "stable" mode. The version will be bumped to a number like `2.31.1` and published to the `latest` npm tag.
+
+After the PR is merged and the version is published, the publish process will automatically move back to "alpha" mode, ensuring that we are always releasing new versions.
+
+### …edit the release notes after a changeset has been merged.
+
+No problem! Since changeset files are just markdown files, just edit the corresponding file in the `.changeset/` directory and commit the changes. If you can't find the corresponding changeset file, i.e. it was from before the previous stable release, just edit the [./CHANGELOG.md](./CHANGELOG.md) file.
+
+## What happens when I merge a PR?
+
+When you merge a PR into `main`, the [changeset-publish.yml](.github/workflows/changeset-publish.yml) GitHub Actions workflow is triggered. Here's what happens:
+
+1. The workflow determins the release mode (alpha/beta/stable) and the version number.
+
+2. The workflow requests approval to publish the new version.
+
+3. Once approved, the workflow runs `pnpm changeset version` to bump package versions and update [`CHANGELOG.md`](./CHANGELOG.md) files based on the pending changesets.
+
+4. The packages are built and published to npm with the appropriate tags:
+   - Alpha → `alpha` and `next` tags
+   - Beta → `beta` and `next` tags
+   - Stable → `latest` tag
+
+5. Browser-related artifacts are uploaded to the CDN.
+
+6. A GitHub Release is created with the release notes extracted from [`CHANGELOG.md`](./CHANGELOG.md).
+
+7. For stable releases only, the workflow automatically re-enters alpha prerelease mode so we're ready for the next development cycle.
+
+All of these steps are automated. The only manual step is approving the publish in the GitHub Actions UI.
