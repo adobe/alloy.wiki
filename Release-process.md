@@ -1,5 +1,6 @@
+# Publishing a new version
 
-The majority of our release process is automated by the [changesets](https://github.com/changesets/changesets) tool and our [changeset-publish.yml](.github/workflows/changeset-publish.yml) GitHub Actions workflow.
+The majority of our release process is automated by the [changesets](https://github.com/changesets/changesets) tool and our [changeset-publish.yml](https://github.com/adobe/alloy/blob/main/.github/workflows/changeset-publish.yml) GitHub Actions workflow.
 
 ## What is a changeset?
 
@@ -42,7 +43,7 @@ Then create the PR and merge it into `main`.
 
 This will move the publish process into "beta" mode. The version will be bumped to a number like `2.31.1-beta.1` and published to the `beta` and `next` npm tags.
 
-"Beta" means "we have finalized the feature set for the release and are not expecting any more changes, other than fixes for bugs found." This means that only changes with an empty changeset can be merged into `main`. This is enforced by the [changeset-beta-merge-guard.yml](.github/workflows/changeset-beta-merge-guard.yml) GitHub Actions workflow.
+"Beta" means "we have finalized the feature set for the release and are not expecting any more changes, other than fixes for bugs found." This means that only changes with an empty changeset can be merged into `main`. This is enforced by the [changeset-beta-merge-guard.yml](https://github.com/adobe/alloy/blob/main/.github/workflows/changeset-beta-merge-guard.yml) GitHub Actions workflow.
 
 ### …release a stable version
 
@@ -63,17 +64,17 @@ After the PR is merged and the version is published, the publish process will au
 
 ### …edit the release notes after a changeset has been merged.
 
-No problem! Since changeset files are just markdown files, just edit the corresponding file in the `.changeset/` directory and commit the changes. If you can't find the corresponding changeset file, i.e. it was from before the previous stable release, just edit the [./CHANGELOG.md](./CHANGELOG.md) file.
+No problem! Since changeset files are just markdown files, just edit the corresponding file in the `.changeset/` directory and commit the changes. If you can't find the corresponding changeset file, i.e. it was from before the previous stable release, just edit the [`CHANGELOG.md`](https://github.com/adobe/alloy/blob/main/CHANGELOG.md) file.
 
 ## What happens when I merge a PR?
 
-When you merge a PR into `main`, the [changeset-publish.yml](.github/workflows/changeset-publish.yml) GitHub Actions workflow is triggered. Here's what happens:
+When you merge a PR into `main`, the [changeset-publish.yml](https://github.com/adobe/alloy/blob/main/.github/workflows/changeset-publish.yml) GitHub Actions workflow is triggered. Here's what happens:
 
 1. The workflow determins the release mode (alpha/beta/stable) and the version number.
 
 2. The workflow requests approval to publish the new version.
 
-3. Once approved, the workflow runs `pnpm changeset version` to bump package versions and update [`CHANGELOG.md`](./CHANGELOG.md) files based on the pending changesets.
+3. Once approved, the workflow runs `pnpm changeset version` to bump package versions and update [`CHANGELOG.md`](https://github.com/adobe/alloy/blob/main/CHANGELOG.md) files based on the pending changesets.
 
 4. The packages are built and published to npm with the appropriate tags:
    - Alpha → `alpha` and `next` tags
@@ -82,7 +83,7 @@ When you merge a PR into `main`, the [changeset-publish.yml](.github/workflows/c
 
 5. Browser-related artifacts are uploaded to the CDN.
 
-6. A GitHub Release is created with the release notes extracted from [`CHANGELOG.md`](./CHANGELOG.md).
+6. A GitHub Release is created with the release notes extracted from [`CHANGELOG.md`](https://github.com/adobe/alloy/blob/main/CHANGELOG.md).
 
 7. For stable releases only, the workflow automatically re-enters alpha prerelease mode so we're ready for the next development cycle.
 
