@@ -14,12 +14,6 @@ The changeset cli will prompt you for the type of change (patch/minor/major), th
 
 Then commit the changeset file and push it to your branch.
 
-If your changes are not the kind to be mentioned in the release notes, like a testing change or a dependency update, create an empty changeset file instead.
-
-```bash
-pnpm changeset --empty
-```
-
 > [!NOTE]
 > Only changes with a non-empty changeset are published. If a change only has an empty changeset (or no written changeset at all), it will not be published.
 
